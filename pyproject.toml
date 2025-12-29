@@ -1,0 +1,82 @@
+[project]
+name = "snowsql-aiguide"
+version = "0.1.0"
+description = "Snowflake SQL AI guide MCP server"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "SnowSQL AI Guide" }]
+dependencies = [
+  "beautifulsoup4>=4.12.3",
+  "httpx>=0.27.0",
+  "lxml>=5.2.2",
+  "mcp>=1.0.0",
+  "numpy>=1.26.4",
+  "rank-bm25>=0.2.2",
+  "tqdm>=4.66.4",
+]
+
+[project.optional-dependencies]
+embeddings = [
+  "sentence-transformers>=3.0.1",
+]
+dev = [
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+snowsql-aiguide = "snowsql_aiguide.cli:main"
+
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+"snowsql_aiguide" = ["skills/*.md"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",      # pycodestyle errors
+  "W",      # pycodestyle warnings
+  "F",      # pyflakes
+  "I",      # isort
+  "B",      # flake8-bugbear
+  "C4",     # flake8-comprehensions
+  "UP",     # pyupgrade
+  "SIM",    # flake8-simplify
+  "TCH",    # flake8-type-checking
+  "RUF",    # ruff-specific
+]
+ignore = [
+  "E501",   # line too long (handled by formatter)
+  "B008",   # function call in default argument
+  "TC001",  # move import into type-checking block (causes runtime issues)
+  "TC002",  # move import into type-checking block
+  "TC003",  # move import into type-checking block
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["snowsql_aiguide"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true
